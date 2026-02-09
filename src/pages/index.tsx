@@ -1,4 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
+import banner1 from "../../public/banner 1.png"
+import banner2 from "../../public/banner 2.png"
+import banner3 from "../../public/banner 3.png"
+
+
 import { Geist, Geist_Mono } from "next/font/google";
 
 const geistSans = Geist({
@@ -10,69 +16,160 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+const products = [
+  {
+    id: 1,
+    name: "Smart Watch",
+    price: 1199,
+    img: "/smartwatch.webp"
+  },
+  {
+    id: 2,
+    name: "Headphones",
+    price: 999,
+    img: "/headphones.webp"
+  },
+  {
+    id: 3,
+    name: "Snekers",
+    price: 1999,
+    img: "/snekers.webp"
+  },
+  {
+    id: 4,
+    name: "Hand Bag",
+    price: 1499,
+    img: "/handbag.webp"
+  },
+  {
+    id: 5,
+    name: "Auromin Analog Wall Clock",
+    price: 1199,
+    img: "/clock.webp"
+  },
+  {
+    id: 6,
+    name: "3D Moon Lamp",
+    price: 999,
+    img: "/lamp.jpg"
+  },
+  {
+    id: 7,
+    name: "Instant Camera ",
+    price: 1999,
+    img: "/camera.webp"
+  },
+  {
+    id: 8,
+    name: "Plastic Inflatable Chair",
+    price: 1499,
+    img: "/kids saoa.webp"
+  },
+
+];
 
 export default function Home() {
   return (
     <div
       className={`${geistSans.className} ${geistMono.className} flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black`}
     >
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the index.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+      <div id="mainCarousel" className="carousel slide" data-bs-ride="carousel">
+        <div className="carousel-indicators">
+          <button className="active" data-bs-target="#mainCarousel" data-bs-slide-to="0" />
+          <button data-bs-target="#mainCarousel" data-bs-slide-to="1" />
+          <button data-bs-target="#mainCarousel" data-bs-slide-to="2" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs/pages/getting-started?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="carousel-inner">
+          <div className="carousel-item active">
+            <Image src={banner1} className="d-block w-100" alt="Slide 1" height={550} priority />
+          </div>
+          <div className="carousel-item">
+            <Image src={banner2} className="d-block w-100" alt="Slide 2" height={550} />
+          </div>
+          <div className="carousel-item">
+            <Image src={banner3} className="d-block w-100" alt="Slide 3" height={550} />
+          </div>
         </div>
-      </main>
+      </div>
+      <section className="my-5">
+        <div className="container">
+          <div className="row justify-content-center">
+            <div className="col-md-10">
+              <div
+                className="p-5 text-center rounded-4 shadow-sm bg-light"
+              >
+                <h2 className="fw-bold text-dark mb-3">
+                  All-Time Favorites
+                </h2>
+
+                <p className="text-muted fs-5 mb-4">
+                  Explore our most loved products, carefully selected for you.
+                </p>
+
+                <Link href="/products" className="btn btn-outline-success btn-lg px-5">
+                  Shop Now
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <div className="container py-5">
+        <h2 className="text-center fw-bold mb-2">
+          Trending Products
+        </h2>
+        <p className="text-center text-muted mb-5">
+          Most loved items this season
+        </p>
+
+        <div className="row g-4">
+          {products.map((item) => (
+            <div key={item.id} className="col-6 col-md-3">
+              <div className="card h-100 border-0 shadow-sm rounded-4 text-center">
+
+                {/* IMAGE WRAPPER */}
+                <div
+                  className="bg-light rounded-top-4 d-flex align-items-center justify-content-center"
+                  style={{ height: "220px" }}
+                >
+                  <Image
+                    src={item.img}
+                    alt={item.name}
+                    width={160}
+                    height={160}
+                    style={{ objectFit: "contain" }}
+                    className="img-fluid"
+                  />
+                </div>
+
+                {/* CARD BODY */}
+                <div className="card-body d-flex flex-column">
+                  <h6 className="fw-semibold mb-2">
+                    {item.name}
+                  </h6>
+
+                  <p className="fw-bold text-success mb-3">
+                    ₹{item.price}
+                  </p>
+
+                  <Link
+                    href="/products"
+                    className="btn btn-outline-success mt-auto"
+                  >
+                    Shop Now
+                  </Link>
+                </div>
+
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+
     </div>
   );
 }
